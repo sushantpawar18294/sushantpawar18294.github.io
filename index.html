@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sushant Pawar — QA Engineer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(99, 102, 241, 0.45);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(34, 211, 238, 0.06) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.925rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 0 80px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      font-size: 0.825rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.3rem, 5vw, 3.9rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      max-width: 860px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 20%, #a5b4fc 60%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 660px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 32px;
+      font-size: 0.92rem;
+      color: #d1d5db;
+    }
+
+    .hero-meta span,
+    .hero-meta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .hero-meta a:hover {
+      color: var(--accent-2);
+      text-decoration: underline;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 76px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-2);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .project-preview {
+      height: 150px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      font-family: 'Space Grotesk', sans-serif;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-1 { background: linear-gradient(135deg, #1e1b4b, #312e81, #0f172a); }
+    .preview-2 { background: linear-gradient(135deg, #083344, #155e75, #0f172a); }
+    .preview-3 { background: linear-gradient(135deg, #1e293b, #334155, #090d16); }
+
+    .preview-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 4px;
+    }
+
+    .preview-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .project-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-category {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .project-body h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.77rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #d1d5db;
+    }
+
+    /* Skills & Experience Section */
+    .skills-exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .card-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .skill-group {
+      margin-bottom: 22px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: #e0e7ff;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    .skill-pill.cicd {
+      background: rgba(34, 211, 238, 0.1);
+      border-color: rgba(34, 211, 238, 0.3);
+      color: #cffafe;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px solid var(--border);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .timeline-role {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .timeline-company {
+      font-size: 0.9rem;
+      color: #d1d5db;
+      margin-bottom: 10px;
+    }
+
+    .timeline-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .edu-block {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .about-grid,
+      .skills-exp-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 72px 0 60px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Sushant<span>.</span></a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills &amp; Experience</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Senior Web QA Engineer &bull; Pune, India
+      </div>
+      <h1>Hi, I'm <span class="gradient-text">Sushant Pawar</span>.<br />Ensuring quality across every release.</h1>
+      <p>
+        Manual Tester &amp; QA Engineer with 4+ years of experience in Functional &amp; Non-Functional Testing, Selenium WebDriver, CI/CD release validation, and AntiGravity.
+      </p>
+      <div class="hero-meta">
+        <span>&#128205; Pune, Maharashtra, India</span>
+        <a href="tel:+917057501825">&#128222; +91 7057501825</a>
+      </div>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Project Work &rarr;</a>
+        <a href="mailto:sushant.pawar.18294@gmail.com" class="btn btn-secondary">sushant.pawar.18294@gmail.com</a>
+        <a href="https://www.linkedin.com/in/sushant-pawar09/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Quality Assurance Engineer</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I am a Quality Assurance Engineer with 4+ years of experience in Manual Testing across desktop and mobile web applications. My expertise spans Functional, Regression, Integration, and Cross-Browser Testing, backed by a strong command of SDLC, STLC, and Agile/Scrum methodologies.
+          </p>
+          <p>
+            I specialize in end-to-end testing, defect lifecycle management, CI/CD pipeline release validation, and basic test automation using Selenium WebDriver (Java). My goal is to partner with dynamic engineering teams to deliver reliable, high-quality software products.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">4+</div>
+            <div class="stat-label">Years in Web QA</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">25+</div>
+            <div class="stat-label">Enterprise Clients</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">End-to-End</div>
+            <div class="stat-label">Desktop &amp; Mobile QA</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">CI/CD</div>
+            <div class="stat-label">Release Validation</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-label">Project Experience</div>
+      <h2 class="section-title">eCommerce &amp; Corporate Web Applications</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-preview preview-1">
+            <div class="preview-tag">eCommerce QA</div>
+            <div class="preview-title">Online Shopping &amp; Checkout</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Symphony &bull; Threptin &bull; Bonaire &bull; Polaris</div>
+            <h3>End-to-End eCommerce Testing</h3>
+            <p>Created and executed comprehensive test cases for product listings, product details, search, filters, cart, checkout, login/registration, and payment workflows across Shopify and custom web platforms.</p>
+            <div class="tag-list">
+              <span class="tag">Shopify</span>
+              <span class="tag">Payment Workflows</span>
+              <span class="tag">Functional QA</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-preview preview-2">
+            <div class="preview-tag">Corporate Web &amp; CRM</div>
+            <div class="preview-title">Lead Generation &amp; Validation</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">Electromech &bull; MYK Latikrate &bull; Polaris</div>
+            <h3>Corporate Web &amp; Backend Data QA</h3>
+            <p>Validated enquiry forms, lead capture submissions, CRM workflow accuracy, navigation, and backend data integrity to ensure seamless customer engagement and reliable business reporting.</p>
+            <div class="tag-list">
+              <span class="tag">CRM Workflows</span>
+              <span class="tag">Backend Validation</span>
+              <span class="tag">Website Audit</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-preview preview-3">
+            <div class="preview-tag">Compatibility &amp; CI/CD</div>
+            <div class="preview-title">Cross-Browser &amp; Release QA</div>
+          </div>
+          <div class="project-body">
+            <div class="project-category">BrowserStack &bull; GitLab &bull; Mantis</div>
+            <h3>Cross-Browser &amp; CI/CD Release Testing</h3>
+            <p>Performed cross-browser and cross-device UI/UX compatibility testing using BrowserStack, tracked defects in Mantis and GitLab, and executed UAT and post-deployment validation in CI/CD release cycles.</p>
+            <div class="tag-list">
+              <span class="tag">BrowserStack</span>
+              <span class="tag">GitLab CI/CD</span>
+              <span class="tag">UAT</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills & Experience -->
+    <section id="skills">
+      <div class="section-label">Background</div>
+      <h2 class="section-title">Skills, Experience &amp; Education</h2>
+      <div class="skills-exp-grid">
+        <div class="card-box">
+          <h3>Core Skills</h3>
+
+          <div class="skill-group">
+            <div class="skill-group-title">CI/CD &amp; Automation</div>
+            <div class="skill-pills">
+              <span class="skill-pill cicd">CI/CD Pipelines</span>
+              <span class="skill-pill cicd">GitLab CI/CD</span>
+              <span class="skill-pill cicd">Release Validation</span>
+              <span class="skill-pill cicd">Post-Deployment Testing</span>
+              <span class="skill-pill">Selenium WebDriver (Java)</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Manual Testing</div>
+            <div class="skill-pills">
+              <span class="skill-pill">Functional Testing</span>
+              <span class="skill-pill">Regression Testing</span>
+              <span class="skill-pill">Smoke Testing</span>
+              <span class="skill-pill">Sanity Testing</span>
+              <span class="skill-pill">UI/UX Testing</span>
+              <span class="skill-pill">Web Application Testing</span>
+              <span class="skill-pill">Shopify</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Testing Practices &amp; Methodologies</div>
+            <div class="skill-pills">
+              <span class="skill-pill">Test Case Design</span>
+              <span class="skill-pill">Test Execution</span>
+              <span class="skill-pill">Defect Tracking</span>
+              <span class="skill-pill">Bug Reporting</span>
+              <span class="skill-pill">Test Scenarios</span>
+              <span class="skill-pill">Website Audit</span>
+              <span class="skill-pill">SDLC / STLC</span>
+              <span class="skill-pill">Agile / Scrum</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Tools</div>
+            <div class="skill-pills">
+              <span class="skill-pill">JIRA</span>
+              <span class="skill-pill">Mantis</span>
+              <span class="skill-pill">GitLab</span>
+              <span class="skill-pill">BrowserStack</span>
+              <span class="skill-pill">Selenium</span>
+              <span class="skill-pill">AntiGravity</span>
+              <span class="skill-pill">ChatGPT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h3>Professional Experience</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">4+ Years Experience</div>
+              <div class="timeline-role">Senior Web QA</div>
+              <div class="timeline-company">Amura Marketing Technologies Pvt. Ltd.</div>
+              <ul class="timeline-list">
+                <li>Executed end-to-end manual testing for web applications, validating workflows, UI consistency, and overall system behavior.</li>
+                <li>Designed and maintained test plans, test cases, and test reports across functional, regression, smoke, sanity, UI/UX, and cross-browser/device testing.</li>
+                <li>Collaborated with Agile/Scrum teams during sprint planning, requirement analysis, and defect tracking using Mantis, GitLab, and BrowserStack.</li>
+                <li>Performed backend data validations, lead capture checks, form submissions, and CRM workflow accuracy.</li>
+                <li>Conducted User Acceptance Testing (UAT), CI/CD release validation, and post-deployment testing.</li>
+                <li>Mentored junior team members and interns on testing activities, defect analysis, and QA best practices.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="edu-block">
+            <h3>Education</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-date">2018 – 2021</div>
+                <div class="timeline-role">Bachelor's of Technology (Electrical Engineering)</div>
+                <div class="timeline-company">Arvind Gavali College of Engineering, Satara</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2016 &amp; 2014</div>
+                <div class="timeline-role">HSC (2016) &bull; SSC (2014)</div>
+                <div class="timeline-company">Maharashtra State Board</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 Sushant Pawar &bull; Pune, Maharashtra, India</div>
+      <div class="footer-links">
+        <a href="mailto:sushant.pawar.18294@gmail.com">Email</a>
+        <a href="tel:+917057501825">+91 7057501825</a>
+        <a href="https://www.linkedin.com/in/sushant-pawar09/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
