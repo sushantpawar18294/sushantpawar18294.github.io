@@ -690,35 +690,29 @@
       content: '';
       position: absolute;
       left: -6px;
-      top: 6px;
+      top: calc(6px + var(--line-progress, 0) * (100% - 18px));
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 10px var(--accent);
+      transition: top 0.12s linear;
       z-index: 2;
     }
 
-    @media (min-width: 861px) {
-      .timeline-item::after {
-        content: '';
-        position: absolute;
-        left: -2px;
-        top: 6px;
-        bottom: 6px;
-        width: 2px;
-        background: linear-gradient(to bottom, var(--accent), var(--accent-2));
-        box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
-        transform-origin: top;
-        transform: scaleY(var(--line-progress, 0));
-        transition: transform 0.12s linear;
-        z-index: 1;
-      }
-
-      .timeline-item::before {
-        top: calc(6px + var(--line-progress, 0) * (100% - 18px));
-        transition: top 0.12s linear;
-      }
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
+      transform-origin: top;
+      transform: scaleY(var(--line-progress, 0));
+      transition: transform 0.12s linear;
+      z-index: 1;
     }
 
     .timeline-date {
@@ -1432,15 +1426,14 @@
         revealTargets.forEach((el) => el.classList.add('is-visible'));
       }
 
-      // Desktop-only scroll-driven downward timeline line animation
-      const desktopQuery = window.matchMedia('(min-width: 861px)');
+      // Scroll-driven downward timeline line animation (Desktop & Mobile)
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const timelineItems = document.querySelectorAll('.timeline-item');
       let ticking = false;
 
       function updateTimelineProgress() {
         ticking = false;
-        if (!desktopQuery.matches || reducedMotion.matches) {
+        if (reducedMotion.matches) {
           timelineItems.forEach((item) => item.style.removeProperty('--line-progress'));
           return;
         }
