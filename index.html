@@ -19,7 +19,7 @@
       --accent: #6366f1;
       --accent-2: #22d3ee;
     }
-
+/*  */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -48,7 +48,74 @@
       height: 500px;
       background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(34, 211, 238, 0.06) 45%, transparent 70%);
       pointer-events: none;
+      z-index: -2;
+    }
+
+    /* QA-themed moving background elements */
+    .qa-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
       z-index: -1;
+    }
+
+    .qa-float {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(165, 180, 252, 0.22);
+      background: rgba(99, 102, 241, 0.04);
+      border: 1px solid rgba(99, 102, 241, 0.12);
+      white-space: nowrap;
+      will-change: transform;
+      animation: qaDrift var(--dur, 22s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .qa-float.cyan {
+      color: rgba(34, 211, 238, 0.22);
+      background: rgba(34, 211, 238, 0.035);
+      border-color: rgba(34, 211, 238, 0.12);
+    }
+
+    .qa-float.green {
+      color: rgba(52, 211, 153, 0.22);
+      background: rgba(52, 211, 153, 0.035);
+      border-color: rgba(52, 211, 153, 0.12);
+    }
+
+    .qa-ring {
+      position: absolute;
+      width: var(--size, 180px);
+      height: var(--size, 180px);
+      border-radius: 50%;
+      border: 1px dashed rgba(99, 102, 241, 0.12);
+      animation: qaSpin var(--dur, 36s) linear infinite;
+    }
+
+    @keyframes qaDrift {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(var(--dx, 28px), var(--dy, -36px), 0) rotate(3deg);
+      }
+      100% {
+        transform: translate3d(calc(var(--dx, 28px) * -0.6), calc(var(--dy, -36px) * 0.8), 0) rotate(-3deg);
+      }
+    }
+
+    @keyframes qaSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .container {
@@ -106,6 +173,122 @@
 
     .nav-links a:hover {
       color: var(--text);
+    }
+
+    /* Mobile Drawer Trigger & Drawer */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.68);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(82vw, 310px);
+      background: #0d1322;
+      border-left: 1px solid var(--border);
+      z-index: 100;
+      padding: 20px 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -16px 0 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .drawer-links a:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     /* Hero Section */
@@ -269,11 +452,14 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 22px;
-      transition: border-color 0.2s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
     .stat-card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
       border-color: var(--border-hover);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32), 0 0 20px rgba(99, 102, 241, 0.12);
     }
 
     .stat-number {
@@ -303,13 +489,14 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
     }
 
     .project-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
+      background: var(--surface-hover);
       border-color: var(--border-hover);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42), 0 0 24px rgba(99, 102, 241, 0.14);
     }
 
     .project-preview {
@@ -320,6 +507,11 @@
       justify-content: flex-end;
       font-family: 'Space Grotesk', sans-serif;
       border-bottom: 1px solid var(--border);
+      transition: filter 0.28s ease;
+    }
+
+    .project-card:hover .project-preview {
+      filter: brightness(1.12);
     }
 
     .preview-1 { background: linear-gradient(135deg, #1e1b4b, #312e81, #0f172a); }
@@ -397,6 +589,14 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 28px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+
+    .card-box:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34), 0 0 22px rgba(99, 102, 241, 0.1);
     }
 
     .card-box h3 {
@@ -434,6 +634,13 @@
       color: #e0e7ff;
       font-size: 0.83rem;
       font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(165, 180, 252, 0.55);
+      background: rgba(99, 102, 241, 0.18);
     }
 
     .skill-pill.cicd {
@@ -530,6 +737,24 @@
       color: var(--text);
     }
 
+    /* Viewport Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sticky Mobile Bottom CTA */
+    .mobile-sticky-cta {
+      display: none;
+    }
+
     /* Responsive */
     @media (max-width: 860px) {
       .about-grid,
@@ -545,10 +770,103 @@
         gap: 16px;
       }
     }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      nav {
+        height: 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 56px 0 48px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 9.5vw, 2.6rem);
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .stat-number {
+        font-size: clamp(1.2rem, 5.2vw, 1.5rem);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        padding-bottom: 80px;
+      }
+
+      .mobile-sticky-cta {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+        background: rgba(9, 13, 22, 0.92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-sticky-cta .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 13px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .qa-float,
+      .qa-ring {
+        animation: none;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="bg-glow"></div>
+  <div class="qa-bg" aria-hidden="true">
+    <div class="qa-ring" style="top: 12%; right: 6%; --size: 220px; --dur: 42s;"></div>
+    <div class="qa-ring" style="bottom: 14%; left: 4%; --size: 160px; --dur: 34s;"></div>
+    <span class="qa-float green" style="top: 16%; left: 8%; --dx: 24px; --dy: -28px; --dur: 20s;">&#10003; TEST PASSED</span>
+    <span class="qa-float cyan" style="top: 26%; right: 10%; --dx: -30px; --dy: 22px; --dur: 24s; --delay: -4s;">200 OK &bull; API</span>
+    <span class="qa-float" style="top: 48%; left: 5%; --dx: 22px; --dy: 30px; --dur: 26s; --delay: -8s;">CI/CD &bull; PIPELINE</span>
+    <span class="qa-float green" style="top: 64%; right: 8%; --dx: -26px; --dy: -24px; --dur: 21s; --delay: -3s;">0 CRITICAL BUGS</span>
+    <span class="qa-float cyan" style="top: 80%; left: 14%; --dx: 28px; --dy: -20px; --dur: 25s; --delay: -11s;">SELENIUM &bull; UAT</span>
+  </div>
 
   <header>
     <div class="container">
@@ -559,9 +877,34 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills &amp; Experience</a></li>
         </ul>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <a href="#" class="logo">Sushant<span>.</span></a>
+      <button class="drawer-close" type="button" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <ul class="drawer-links">
+      <li><a href="#about">About <span>&rarr;</span></a></li>
+      <li><a href="#projects">Projects <span>&rarr;</span></a></li>
+      <li><a href="#skills">Skills &amp; Experience <span>&rarr;</span></a></li>
+    </ul>
+    <div class="drawer-footer">
+      <!-- Replace resume.pdf with your actual resume file when ready -->
+      <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-secondary" style="justify-content: center;">View Resume</a>
+      <a href="resume.pdf" download="Sushant_Pawar_Resume.pdf" class="btn btn-primary" style="justify-content: center;">Download Resume</a>
+    </div>
+  </aside>
 
   <main class="container">
     <!-- Hero -->
@@ -580,6 +923,8 @@
       </div>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View Project Work &rarr;</a>
+        <!-- Replace resume.pdf with your actual resume file when ready -->
+        <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-secondary">View Resume</a>
         <a href="mailto:sushant.pawar.18294@gmail.com" class="btn btn-secondary">sushant.pawar.18294@gmail.com</a>
         <a href="https://www.linkedin.com/in/sushant-pawar09/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
       </div>
@@ -783,5 +1128,69 @@
       </div>
     </footer>
   </main>
+
+  <!-- Sticky Mobile Bottom CTA -->
+  <div class="mobile-sticky-cta">
+    <!-- Replace resume.pdf with your actual resume file when ready -->
+    <a href="resume.pdf" download="Sushant_Pawar_Resume.pdf" class="btn btn-primary">Download Resume</a>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Drawer Navigation
+      const toggleBtn = document.querySelector('.menu-toggle');
+      const closeBtn = document.querySelector('.drawer-close');
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawerLinks = drawer.querySelectorAll('a');
+
+      function setDrawer(open) {
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      toggleBtn.addEventListener('click', () => setDrawer(true));
+      closeBtn.addEventListener('click', () => setDrawer(false));
+      backdrop.addEventListener('click', () => setDrawer(false));
+      drawerLinks.forEach((link) => link.addEventListener('click', () => setDrawer(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+          setDrawer(false);
+        }
+      });
+
+      // Viewport Scroll Reveal Animations (Desktop & Mobile)
+      const revealTargets = document.querySelectorAll(
+        '.hero > *, section .section-label, section .section-title, .about-text, .stat-card, .project-card, .card-box'
+      );
+
+      revealTargets.forEach((el, idx) => {
+        el.classList.add('reveal');
+        if (el.matches('.stat-card, .project-card, .card-box')) {
+          el.style.setProperty('--reveal-delay', `${(idx % 3) * 80}ms`);
+        }
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealTargets.forEach((el) => observer.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
 </body>
 </html>
