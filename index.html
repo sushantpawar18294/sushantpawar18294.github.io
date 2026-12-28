@@ -1046,6 +1046,161 @@
       border-top: 1px solid var(--border);
     }
 
+    /* Contact / Inquiry Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .contact-detail-item:hover {
+      border-color: var(--border-hover);
+      background: #eef2ff;
+      transform: translateX(3px);
+    }
+
+    .inquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .required-star {
+      color: #e11d48;
+      margin-left: 2px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .form-control.is-invalid {
+      border-color: #e11d48;
+      background: #fff1f2;
+    }
+
+    .form-control.is-invalid:focus {
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+    }
+
+    textarea.form-control {
+      min-height: 116px;
+      resize: vertical;
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: #e11d48;
+      min-height: 1.1em;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(22, 163, 74, 0.35);
+    }
+
+    .form-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .form-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #065f46;
+    }
+
+    .form-status.success a {
+      color: #047857;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1192,7 +1347,12 @@
     @media (max-width: 860px) {
 
       .about-grid,
-      .skills-exp-grid {
+      .skills-exp-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
         grid-template-columns: 1fr;
       }
 
@@ -1384,6 +1544,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills &amp; Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
         <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
           aria-controls="mobile-drawer">
@@ -1408,6 +1569,7 @@
       <li><a href="#about">About <span>&rarr;</span></a></li>
       <li><a href="#projects">Projects <span>&rarr;</span></a></li>
       <li><a href="#skills">Skills &amp; Experience <span>&rarr;</span></a></li>
+      <li><a href="#contact">Contact <span>&rarr;</span></a></li>
     </ul>
     <div class="drawer-footer">
       <a href="Sushant_pawar.pdf" target="_blank" rel="noopener" class="btn btn-secondary"
@@ -1435,6 +1597,7 @@
       </div>
       <div class="hero-actions hero-anim" style="--hero-delay: 360ms;">
         <a href="#projects" class="btn btn-primary">View Project Work &rarr;</a>
+        <a href="#contact" class="btn btn-secondary">Send Enquiry</a>
         <a href="Sushant_pawar.pdf" target="_blank" rel="noopener" class="btn btn-secondary">View Resume</a>
         <a href="mailto:sushant.pawar.18294@gmail.com" class="btn btn-secondary">Connect with Me</a>
         <a href="https://www.linkedin.com/in/sushant-pawar09/" target="_blank" rel="noopener"
@@ -1791,6 +1954,84 @@
       </div>
     </section>
 
+    <!-- Inquiry / Contact -->
+    <section id="contact">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Send an Enquiry</h2>
+      <div class="contact-grid">
+        <div class="card-box contact-info">
+          <h3>Let's Connect</h3>
+          <p>
+            Have a QA opportunity, freelance project, or question? Fill out the quick enquiry form and your message will
+            be sent directly to my WhatsApp.
+          </p>
+          <div class="contact-details">
+            <a class="contact-detail-item" href="tel:+917057501825">
+              <span>&#128222;</span>
+              <span>+91 7057501825 (WhatsApp &amp; Call)</span>
+            </a>
+            <a class="contact-detail-item" href="mailto:sushant.pawar.18294@gmail.com">
+              <span>&#9993;&#65039;</span>
+              <span>sushant.pawar.18294@gmail.com</span>
+            </a>
+            <a class="contact-detail-item" href="https://www.linkedin.com/in/sushant-pawar09/" target="_blank"
+              rel="noopener">
+              <span>&#128101;</span>
+              <span>linkedin.com/in/sushant-pawar09</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <form class="inquiry-form" id="inquiry-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inq-name">Full Name <span class="required-star">*</span></label>
+                <input class="form-control" type="text" id="inq-name" name="fullName" placeholder="e.g. Rahul Sharma"
+                  required autocomplete="name" aria-describedby="err-name" />
+                <span class="field-error" id="err-name" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="inq-email">Email <span class="required-star">*</span></label>
+                <input class="form-control" type="email" id="inq-email" name="email"
+                  placeholder="e.g. rahul@company.com" required autocomplete="email" aria-describedby="err-email" />
+                <span class="field-error" id="err-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inq-purpose">Purpose of Contact <span class="required-star">*</span></label>
+              <select class="form-control" id="inq-purpose" name="purpose" required aria-describedby="err-purpose">
+                <option value="">Select purpose of contact</option>
+                <option value="Job Opportunity">Job Opportunity</option>
+                <option value="Freelance Project">Freelance Project</option>
+                <option value="QA Collaboration">QA Collaboration</option>
+                <option value="Portfolio Feedback">Portfolio Feedback</option>
+                <option value="General Enquiry">General Enquiry</option>
+              </select>
+              <span class="field-error" id="err-purpose" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="inq-message">Message <span class="required-star">*</span></label>
+              <textarea class="form-control" id="inq-message" name="message"
+                placeholder="Share a brief note about the role, project, or enquiry..." required
+                aria-describedby="err-message"></textarea>
+              <span class="field-error" id="err-message" role="alert"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-whatsapp">Send Enquiry via WhatsApp &rarr;</button>
+              <span class="form-note">All fields marked <span class="required-star">*</span> are required.</span>
+            </div>
+
+            <div class="form-status" id="form-status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <div>&copy; 2026 Sushant Pawar &bull; Pune, Maharashtra, India</div>
       <div class="footer-links">
@@ -2034,6 +2275,123 @@
 
         initCanvas();
         drawCanvas();
+      }
+
+      // Inquiry Form Validation & WhatsApp Submission
+      const inquiryForm = document.getElementById('inquiry-form');
+      if (inquiryForm) {
+        const nameInput = document.getElementById('inq-name');
+        const emailInput = document.getElementById('inq-email');
+        const purposeInput = document.getElementById('inq-purpose');
+        const messageInput = document.getElementById('inq-message');
+        const formStatus = document.getElementById('form-status');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        const validators = [
+          {
+            el: nameInput,
+            errId: 'err-name',
+            validate: (val) => {
+              if (!val) return 'Full Name is required.';
+              if (val.length < 2) return 'Please enter at least 2 characters.';
+              return '';
+            }
+          },
+          {
+            el: emailInput,
+            errId: 'err-email',
+            validate: (val) => {
+              if (!val) return 'Email is required.';
+              if (!emailRegex.test(val)) return 'Please enter a valid email address.';
+              return '';
+            }
+          },
+          {
+            el: purposeInput,
+            errId: 'err-purpose',
+            validate: (val) => (!val ? 'Please select a purpose of contact.' : '')
+          },
+          {
+            el: messageInput,
+            errId: 'err-message',
+            validate: (val) => {
+              if (!val) return 'Message is required.';
+              if (val.length < 10) return 'Please enter at least 10 characters.';
+              return '';
+            }
+          }
+        ];
+
+        function validateField(field) {
+          const errorMsg = field.validate(field.el.value.trim());
+          const errEl = document.getElementById(field.errId);
+          field.el.classList.toggle('is-invalid', Boolean(errorMsg));
+          field.el.setAttribute('aria-invalid', String(Boolean(errorMsg)));
+          if (errEl) errEl.textContent = errorMsg;
+          return !errorMsg;
+        }
+
+        validators.forEach((field) => {
+          field.el.addEventListener('blur', () => validateField(field));
+          field.el.addEventListener('input', () => {
+            if (field.el.classList.contains('is-invalid')) {
+              validateField(field);
+            }
+          });
+          if (field.el.tagName === 'SELECT') {
+            field.el.addEventListener('change', () => validateField(field));
+          }
+        });
+
+        inquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          formStatus.className = 'form-status';
+          formStatus.textContent = '';
+
+          let firstInvalid = null;
+          let allValid = true;
+          validators.forEach((field) => {
+            const ok = validateField(field);
+            if (!ok) {
+              allValid = false;
+              if (!firstInvalid) firstInvalid = field.el;
+            }
+          });
+
+          if (!allValid) {
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+
+          const fullName = nameInput.value.trim();
+          const email = emailInput.value.trim();
+          const purpose = purposeInput.value.trim();
+          const message = messageInput.value.trim();
+
+          const waText =
+            `*New Portfolio Enquiry*\n\n` +
+            `*Full Name:* ${fullName}\n` +
+            `*Email:* ${email}\n` +
+            `*Purpose of Contact:* ${purpose}\n` +
+            `*Message:* ${message}`;
+
+          const waUrl = `https://wa.me/917057501825?text=${encodeURIComponent(waText)}`;
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+          formStatus.className = 'form-status success';
+          formStatus.innerHTML = '';
+          const msgSpan = document.createElement('span');
+          msgSpan.textContent = 'Enquiry prepared! Opening WhatsApp... ';
+          const fallbackLink = document.createElement('a');
+          fallbackLink.href = waUrl;
+          fallbackLink.target = '_blank';
+          fallbackLink.rel = 'noopener noreferrer';
+          fallbackLink.textContent = 'Click here if WhatsApp did not open';
+          formStatus.appendChild(msgSpan);
+          formStatus.appendChild(fallbackLink);
+
+          inquiryForm.reset();
+        });
       }
     })();
   </script>
