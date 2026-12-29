@@ -2478,15 +2478,6 @@
             }).catch(() => { });
           }
 
-          const waText =
-            `*New Portfolio Enquiry*\n\n` +
-            `*Full Name:* ${fullName}\n` +
-            `*Email:* ${email}\n` +
-            `*Purpose of Contact:* ${purpose}\n` +
-            `*Message:* ${message}`;
-
-          const waUrl = `https://wa.me/917057501825?text=${encodeURIComponent(waText)}`;
-
           formStatus.className = 'form-status success';
           formStatus.innerHTML = '';
 
@@ -2495,25 +2486,13 @@
           iconEl.setAttribute('aria-hidden', 'true');
           iconEl.textContent = '✓';
 
-          const contentEl = document.createElement('div');
           const titleEl = document.createElement('div');
           titleEl.className = 'form-status-title';
+          titleEl.style.marginBottom = '0';
           titleEl.textContent = `Thank you, ${fullName}! Your enquiry has been submitted.`;
 
-          const bodyEl = document.createElement('div');
-          bodyEl.textContent = 'Your enquiry has been recorded. I will get back to you soon. ';
-
-          const waLink = document.createElement('a');
-          waLink.href = waUrl;
-          waLink.target = '_blank';
-          waLink.rel = 'noopener noreferrer';
-          waLink.textContent = 'Also send via WhatsApp →';
-
-          bodyEl.appendChild(waLink);
-          contentEl.appendChild(titleEl);
-          contentEl.appendChild(bodyEl);
           formStatus.appendChild(iconEl);
-          formStatus.appendChild(contentEl);
+          formStatus.appendChild(titleEl);
 
           inquiryForm.reset();
           formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
