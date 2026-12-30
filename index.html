@@ -720,10 +720,114 @@
       align-items: start;
     }
 
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .hero-highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-highlight-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+    }
+
+    .hero-highlight-chip span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
     .about-text p {
       color: var(--text-muted);
       margin-bottom: 18px;
       font-size: 1.02rem;
+    }
+
+    .about-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .pillar-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .pillar-item:hover {
+      transform: translateX(4px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pillar-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .project-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .project-points li {
+      position: relative;
+      padding-left: 16px;
+      line-height: 1.45;
+    }
+
+    .project-points li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .timeline-list li strong {
+      color: var(--text);
+      font-weight: 600;
     }
 
     .stats-grid {
@@ -1651,11 +1755,16 @@
       <h1 class="hero-anim" style="--hero-delay: 120ms;">Hi, I'm <span class="gradient-text">Sushant
           Pawar</span>.<br />Ensuring quality across every release.</h1>
       <p class="hero-anim" style="--hero-delay: 200ms;">
-        Quality Engineer with 4+ years of experience delivering website quality, compatibility, and technical audits
-        across eCommerce and corporate platforms. Specialized in Functional, Non-Functional, UI, Security, and
-        Performance Testing, GitHub CI/CD integration, CRM/CMS &amp; Google Analytics validation, and AI-assisted
-        automation using Antigravity, Claude, and ChatGPT.
+        Quality Engineer with 4+ years of experience ensuring release readiness, cross-device compatibility, and technical
+        excellence across enterprise eCommerce and corporate web platforms.
       </p>
+      <div class="hero-highlights hero-anim" style="--hero-delay: 240ms;">
+        <span class="hero-highlight-chip"><span>&#10003;</span> Functional, UI, Security &amp; Performance</span>
+        <span class="hero-highlight-chip"><span>&#10003;</span> BrowserStack, LambdaTest &amp; iOS Simulator</span>
+        <span class="hero-highlight-chip"><span>&#10003;</span> GitHub CI/CD &amp; CRM/CMS QA</span>
+        <span class="hero-highlight-chip"><span>&#10003;</span> 5,000+ Defects Tracked</span>
+        <span class="hero-highlight-chip"><span>&#10003;</span> AI QA (Antigravity &bull; Claude &bull; ChatGPT)</span>
+      </div>
       <div class="hero-meta hero-anim" style="--hero-delay: 280ms;">
         <span>&#128205; Pune, Maharashtra, India</span>
         <a href="tel:+917057501825">&#128222; +91 7057501825</a>
@@ -1823,17 +1932,32 @@
       <div class="about-grid">
         <div class="about-text">
           <p>
-            I am a Quality Engineer with 4+ years of experience ensuring website quality and compatibility for multiple
-            enterprise eCommerce and corporate clients. My testing scope spans Functional, Non-Functional, UI, Security,
-            Performance, and Cross-Browser/Device Testing using BrowserStack, LambdaTest, and real iMac iOS Simulators,
-            alongside comprehensive Technical and UI Website Audits.
+            Quality Engineer with 4+ years of experience partnering with Agile engineering and marketing teams to ship
+            high-performing, defect-free eCommerce and corporate websites.
           </p>
-          <p>
-            I also specialize in form submission and CRM lead-tracking automation, CMS database testing and validation,
-            Google Analytics user data and event tracking, GitHub CI/CD integration testing, and defect lifecycle
-            management across GitLab and Mantis (5,000+ issues logged). I leverage AI tools including Antigravity,
-            Claude, and ChatGPT to accelerate automation scripting and technical audits.
-          </p>
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <div class="pillar-title">Full-Spectrum Quality &amp; Compatibility</div>
+              <div class="pillar-desc">
+                Functional, Non-Functional, UI, Security, Performance, and Cross-Browser/Device Testing using
+                BrowserStack, LambdaTest, and real iMac iOS Simulators, backed by Technical and UI Website Audits.
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-title">Automation, CRM/CMS &amp; Analytics QA</div>
+              <div class="pillar-desc">
+                Automated form submission and CRM lead-tracking validation, CMS database integrity checks, and Google
+                Analytics user data &amp; website event tracking verification.
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-title">GitHub CI/CD, Defect Lifecycle &amp; AI Acceleration</div>
+              <div class="pillar-desc">
+                GitHub CI/CD integration testing, 5,000+ defects logged across GitLab &amp; Mantis, and AI-assisted
+                automation scripting &amp; technical audits with Antigravity, Claude, and ChatGPT.
+              </div>
+            </div>
+          </div>
         </div>
         <div class="stats-grid">
           <div class="stat-card">
@@ -1869,8 +1993,13 @@
           <div class="project-body">
             <div class="project-category">Symphony &bull; Threptin &bull; Bonaire</div>
             <h3>End-to-End eCommerce Quality &amp; Audits</h3>
-            <p>Executed Functional, Non-Functional, UI, Security, and Performance testing across product listings,
-              search, filters, cart, checkout, and payment workflows, along with full Technical and UI website audits.</p>
+            <p>Owned end-to-end quality assurance across Shopify and custom eCommerce storefronts to safeguard checkout
+              conversions and site reliability.</p>
+            <ul class="project-points">
+              <li>Validated product discovery, filters, cart, checkout, and payment gateway workflows.</li>
+              <li>Executed Functional, Non-Functional, UI, Security, and Performance test suites.</li>
+              <li>Delivered comprehensive Technical and UI Website Audits prior to production launches.</li>
+            </ul>
             <div class="tag-list">
               <span class="tag">Shopify</span>
               <span class="tag">Security &amp; Performance</span>
@@ -1887,8 +2016,13 @@
           <div class="project-body">
             <div class="project-category">Electromech &bull; MYK Laticrete &bull; Polaris</div>
             <h3>Form Automation, CRM &amp; Analytics QA</h3>
-            <p>Automated form submission and CRM lead data tracking checks, validated CMS database integrity, and
-              verified Google Analytics user data and website event tracking across corporate client websites.</p>
+            <p>Ensured zero lead leakage and accurate marketing attribution across high-traffic corporate web
+              properties.</p>
+            <ul class="project-points">
+              <li>Automated form submission and CRM lead data tracking workflows end-to-end.</li>
+              <li>Performed CMS database testing and backend field-level validations.</li>
+              <li>Verified Google Analytics user data and custom website event tracking.</li>
+            </ul>
             <div class="tag-list">
               <span class="tag">Form &amp; CRM Automation</span>
               <span class="tag">CMS Database QA</span>
@@ -1905,8 +2039,13 @@
           <div class="project-body">
             <div class="project-category">BrowserStack &bull; LambdaTest &bull; iMac iOS Simulator</div>
             <h3>Cross-Browser, Device &amp; CI/CD Testing</h3>
-            <p>Delivered cross-browser and device compatibility testing using BrowserStack, LambdaTest, and real iMac
-              iOS Simulators, executed GitHub CI/CD integration testing, and logged 5,000+ defects in GitLab &amp; Mantis.</p>
+            <p>Standardized multi-device compatibility and release-gate validation across continuous deployment
+              pipelines.</p>
+            <ul class="project-points">
+              <li>Tested across BrowserStack, LambdaTest, and real iMac iOS Simulators.</li>
+              <li>Executed GitHub CI/CD integration testing, UAT, and post-deployment checks.</li>
+              <li>Tracked and resolved 5,000+ issues across GitLab and Mantis workflows.</li>
+            </ul>
             <div class="tag-list">
               <span class="tag">BrowserStack &amp; LambdaTest</span>
               <span class="tag">GitHub CI/CD</span>
@@ -1987,18 +2126,21 @@
               <div class="timeline-role">Quality Engineer</div>
               <div class="timeline-company">Amura Marketing Technologies Pvt. Ltd.</div>
               <ul class="timeline-list">
-                <li>Led website quality and compatibility testing across multiple enterprise eCommerce and corporate client
-                  platforms, covering Functional, Non-Functional, UI, Security, and Performance testing.</li>
-                <li>Executed cross-browser and cross-device testing using BrowserStack, LambdaTest, and real iMac iOS
-                  Simulators, and completed end-to-end Technical and UI website audits.</li>
-                <li>Automated form submission and CRM lead-tracking workflows, and performed CMS database testing and
-                  validations to ensure accurate data capture.</li>
-                <li>Validated Google Analytics user data tracking and website event tracking across client campaigns and
-                  web launches.</li>
-                <li>Conducted GitHub CI/CD integration testing, UAT, and post-deployment release validation in Agile/Scrum
-                  sprints.</li>
-                <li>Logged and tracked 5,000+ issues across GitLab and Mantis bug-tracking tools, and leveraged AI tools
-                  (Antigravity, Claude, ChatGPT) for automation scripts and technical audits.</li>
+                <li><strong>Multi-Client Web QA:</strong> Led website quality and compatibility testing across multiple
+                  enterprise eCommerce and corporate client platforms, covering Functional, Non-Functional, UI, Security,
+                  and Performance testing.</li>
+                <li><strong>Cross-Device &amp; Audit Excellence:</strong> Executed cross-browser and cross-device testing
+                  using BrowserStack, LambdaTest, and real iMac iOS Simulators, alongside complete Technical and UI
+                  website audits.</li>
+                <li><strong>Automation &amp; CMS/CRM Integrity:</strong> Automated form submission and CRM lead-tracking
+                  workflows, and performed CMS database testing and validations to guarantee accurate data capture.</li>
+                <li><strong>Analytics &amp; Event Tracking:</strong> Validated Google Analytics user data tracking and
+                  website event tracking across client campaigns and production launches.</li>
+                <li><strong>GitHub CI/CD &amp; Release Gates:</strong> Conducted GitHub CI/CD integration testing, UAT,
+                  and post-deployment release validation within Agile/Scrum sprints.</li>
+                <li><strong>5,000+ Defects &amp; AI Acceleration:</strong> Logged and managed 5,000+ issues across GitLab
+                  and Mantis bug-tracking tools, and leveraged AI tools (Antigravity, Claude, ChatGPT) to build
+                  automation scripts and technical audits.</li>
               </ul>
             </div>
           </div>
